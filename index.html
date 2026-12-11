@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Almae Figure Studio | Anime Figures</title>
+  <meta name="description" content="Almae Figure Studio is a student-made online shop for anime figure collectors: chibi figures, action figures and blind boxes.">
+  <meta name="theme-color" content="#ed5ca5">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎀%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#shop">Skip to the shop</a>
+
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Almae Figure Studio home">
+      <span class="brand-bow">🎀</span>
+      <span>Almae Figure Studio</span>
+    </a>
+    <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
+    <nav id="mainNav" aria-label="Main">
+      <a href="#home">Home</a>
+      <a href="#shop">Shop</a>
+      <a href="#about">About</a>
+      <a href="#help">FAQ</a>
+      <a href="#contact-us">Contact</a>
+      <div class="nav-auth when-out">
+        <button type="button" data-auth="login">Log In</button>
+        <button type="button" data-auth="signup">Sign Up</button>
+      </div>
+      <div class="nav-auth when-in">
+        <span id="navUser"></span>
+        <button type="button" data-auth="orders">📦 My Orders</button>
+        <button type="button" data-auth="logout">Log Out</button>
+      </div>
+    </nav>
+    <div class="header-actions">
+      <div class="auth-buttons when-out">
+        <button class="auth-link" type="button" data-auth="login">Log In</button>
+        <button class="auth-signup" type="button" data-auth="signup">Sign Up</button>
+      </div>
+      <div class="user-chip when-in">
+        <span class="user-avatar" id="userAvatar" aria-hidden="true"></span>
+        <span class="user-name" id="userName"></span>
+        <button class="auth-link orders-link" type="button" data-auth="orders" title="My Orders">📦 <span class="orders-text">My Orders</span></button>
+        <button class="auth-link" type="button" data-auth="logout">Log Out</button>
+      </div>
+      <button type="button" class="icon-button" id="searchFocus" aria-label="Focus search">⌕</button>
+      <button type="button" class="icon-button" id="favJump" aria-label="Show my favorites">♡ <span id="favCount">0</span></button>
+      <button type="button" class="icon-button cart-icon" id="cartJump" aria-label="Go to cart">🛒 <span id="cartCount">0</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-bg" id="heroBg" aria-hidden="true">
+        <div class="hero-bg-move" id="heroBgMove"></div>
+        <span class="hero-twinkle t1">✦</span><span class="hero-twinkle t2">♡</span><span class="hero-twinkle t3">✧</span>
+        <span class="hero-twinkle t4">✦</span><span class="hero-twinkle t5">♡</span><span class="hero-twinkle t6">✧</span>
+      </div>
+      <div class="hero-copy">
+        <span class="eyebrow">♡ YOUR LITTLE FIGURE PARADISE ♡</span>
+        <h1>Almae<br><span>Figure Studio</span></h1>
+        <p>Bring your favorite anime-style figures home!</p>
+        <a class="primary-button" href="#shop">Shop Figures ♡</a>
+        <div class="hero-sparkles">✦　♡　✧　🎀　✧　♡　✦</div>
+      </div>
+      <div class="hero-art" id="heroArt" role="group" aria-label="Cute anime figure illustration">
+        <div class="art-cloud cloud-one">☁</div>
+        <div class="art-cloud cloud-two">☁</div>
+        <div class="hero-photo" id="heroPhoto" tabindex="0" role="img" aria-label="Your picture. Drag it to move it, double-click to reset.">
+          <div class="hero-photo-float" id="heroPhotoFloat"></div>
+        </div>
+        <div class="figure-illustration">
+          <div class="figure-hair">✿</div>
+          <div class="figure-face"><span>◕</span><span>◕</span><b>ᴗ</b></div>
+          <div class="figure-body">♡</div>
+        </div>
+        <span class="floating-heart heart-one">♡</span>
+        <span class="floating-heart heart-two">✦</span>
+      </div>
+    </section>
+
+    <section class="trust-row" aria-label="Shop highlights">
+      <div>♡ Carefully packed</div><div>✧ Figure collections</div><div>🎀 Cute finds, happy shelves</div>
+    </section>
+
+    <section class="shop-section section-wrap" id="shop">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">FIND YOUR NEW FAVORITE</p>
+          <h2>Our Anime Figures <span>♡</span></h2>
+          <p class="section-subtitle">Explore different figure styles and collect the ones you love.</p>
+        </div>
+        <div class="shop-tools">
+          <input type="search" id="searchInput" placeholder="Search figures..." aria-label="Search figures">
+          <select id="versionFilter" aria-label="Filter by category">
+            <option value="all">All Categories</option>
+            <option value="Chibi">Chibi</option>
+            <option value="Action">Action Figure</option>
+            <option value="Blind Box">Blind Box</option>
+          </select>
+          <select id="sortSelect" aria-label="Sort figures">
+            <option value="featured">Sort: Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="name-asc">Name: A to Z</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="version-pills" role="group" aria-label="Figure versions">
+        <button type="button" class="version-pill active" data-version="all">All Figures</button>
+        <button type="button" class="version-pill" data-version="Chibi">Chibi</button>
+        <button type="button" class="version-pill" data-version="Action">Action</button>
+        <button type="button" class="version-pill" data-version="Blind Box">Blind Box</button>
+        <button class="version-pill fav-pill" id="favPill" type="button" aria-pressed="false">♡ My Favorites</button>
+      </div>
+
+      <div class="product-grid" id="productGrid" aria-live="polite"></div>
+      <p class="no-results hidden" id="noResults">No figures found. Try another search. ♡</p>
+    </section>
+
+    <section class="promo section-wrap">
+      <div class="promo-bg" id="promoBg" aria-hidden="true"></div>
+      <div class="promo-text">
+        <p class="eyebrow">A LITTLE SOMETHING FOR YOU</p>
+        <h2>Make room for<br>more cuteness! ♡</h2>
+        <p>Find a new favorite for your collection.</p>
+        <a class="secondary-button" href="#shop">Explore Figures →</a>
+      </div>
+    </section>
+
+    <section class="lower-layout section-wrap">
+      <section class="cart-panel" id="cart" aria-labelledby="cartTitle">
+        <div class="panel-heading">
+          <h2 id="cartTitle">🛒 Your Cart <span>♡</span></h2>
+          <button type="button" class="text-button" id="clearCart">Clear cart</button>
+        </div>
+        <div id="cartItems" class="cart-items">
+          <p class="empty-cart">Your cart is waiting for some cuteness! ♡</p>
+        </div>
+        <div class="cart-summary">
+          <strong>Total: <span id="cartTotal">₱0.00</span></strong>
+          <button type="button" class="primary-button" id="checkoutButton">Checkout ♡</button>
+        </div>
+        <p class="small-note">Demo checkout only. No real payment will be collected. Your cart is saved in this browser.</p>
+      </section>
+
+      <aside class="stock-panel" aria-label="Stock status guide">
+        <h2>Stock Status</h2>
+        <div class="stock-key"><span class="status-dot in-stock"></span><div><b>In Stock</b><small>More than 5 pieces</small></div></div>
+        <div class="stock-key"><span class="status-dot low-stock"></span><div><b>Low Stock</b><small>1–5 pieces left</small></div></div>
+        <div class="stock-key"><span class="status-dot out-stock"></span><div><b>Out of Stock</b><small>Currently unavailable</small></div></div>
+      </aside>
+    </section>
+
+    <section class="about section-wrap" id="about">
+      <div class="about-bow">🎀</div>
+      <div class="about-text">
+        <p class="eyebrow">WELCOME TO OUR LITTLE SHOP</p>
+        <h2>About Almae Figure Studio</h2>
+        <p class="about-copy">Almae Figure Studio is a cute little online shop concept made for anime figure collectors. Browse different figure categories, check their availability, and add your favorite finds to your cart.</p>
+        <p class="about-copy"><b>Who it's for:</b> anime fans and collectors who want a simple, friendly place to shop for chibi figures, action figures and blind boxes.</p>
+        <p class="about-copy"><b>What makes it different:</b> clear stock labels (In Stock, Low Stock, Out of Stock), a favorites list and order history for registered shoppers, and a soft pastel look made for fans.</p>
+      </div>
+    </section>
+
+    <section class="scope section-wrap" id="scope" aria-labelledby="scopeTitle">
+      <h2 id="scopeTitle">Scope &amp; Limitations <span>♡</span></h2>
+      <p class="section-subtitle">What this student project covers, and what it honestly does not.</p>
+      <div class="scope-grid">
+        <article class="info-card">
+          <h3>✓ Scope</h3>
+          <ul>
+            <li><b>Pages and sections:</b> Home, Shop, Cart and Checkout, About, FAQ and Shipping, Contact</li>
+            <li><b>Shop features:</b> 15 products in 3 categories, search, category filter, price and name sorting, stock status</li>
+            <li><b>Cart and checkout:</b> quantity controls, live totals, 4 payment methods with form validation, order confirmation</li>
+            <li><b>Accounts:</b> sign up, log in, forgot password, favorites list and order history</li>
+            <li><b>Users:</b> guests can browse and buy; registered shoppers also get favorites and order tracking</li>
+          </ul>
+        </article>
+        <article class="info-card limits">
+          <h3>! Limitations</h3>
+          <ul>
+            <li>There is no real server or database. Accounts, orders, favorites and the cart are saved only in this browser (localStorage).</li>
+            <li>Payments are simulated. No real money, card or e-wallet is processed.</li>
+            <li>Data is not shared between devices or browsers.</li>
+            <li>No admin page. Products and stock are edited directly in <code>script.js</code>.</li>
+            <li>No real emails are sent. Forgot password and the contact form are demos, and the Google and Facebook buttons are not connected.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="help section-wrap" id="help" aria-labelledby="faqTitle">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">NEED A HAND?</p>
+          <h2 id="faqTitle">FAQ &amp; Shipping <span>♡</span></h2>
+          <p class="section-subtitle">Quick answers about ordering, payment and delivery.</p>
+        </div>
+      </div>
+      <div class="help-grid">
+        <div class="faq-list">
+          <details open>
+            <summary>How do I place an order?</summary>
+            <p>Press “Add to Cart” on the figures you like, then press Checkout in your cart. Fill in your name and address, choose a payment method, and press Place Order.</p>
+          </details>
+          <details>
+            <summary>Do I need an account to buy?</summary>
+            <p>No. Guests can check out. With a free account you can also save favorites, see your order history, and get your name and last address filled in at checkout.</p>
+          </details>
+          <details>
+            <summary>Which payment methods can I use?</summary>
+            <p>GCash, Maya, Credit / Debit Card, and Cash on Delivery. This is a demo, so no real payment is collected. Please do not type real card or wallet details.</p>
+          </details>
+          <details>
+            <summary>What does “Low Stock” mean?</summary>
+            <p>Low Stock means only 1 to 5 pieces are left. Out of Stock means the figure is currently unavailable.</p>
+          </details>
+          <details>
+            <summary>What is a blind box?</summary>
+            <p>A blind box is a sealed package with a surprise mini figure from a series. You find out which design you got only after opening it.</p>
+          </details>
+          <details>
+            <summary>Is my information safe?</summary>
+            <p>Everything stays in your own browser and is never sent to a server. Passwords are stored as a salted hash, not as plain text. Still, please do not use a real password in this demo.</p>
+          </details>
+        </div>
+
+        <aside class="info-card shipping-card" id="shipping" aria-label="Shipping information">
+          <h3>🚚 Shipping Information</h3>
+          <p class="small-note">Sample delivery times for this demo.</p>
+          <div class="ship-row"><span>Cebu City and nearby</span><b>2–3 business days</b></div>
+          <div class="ship-row"><span>Rest of the Visayas</span><b>3–5 business days</b></div>
+          <div class="ship-row"><span>Luzon and Mindanao</span><b>5–7 business days</b></div>
+          <div class="ship-row"><span>Packaging</span><b>Bubble wrap + sturdy box</b></div>
+          <p class="small-note">Demo note: shipping fees are not added to the cart total.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="contact-section section-wrap" id="contact-us" aria-labelledby="contactTitle">
+      <div class="contact-grid">
+        <div>
+          <p class="eyebrow">SAY HELLO</p>
+          <h2 id="contactTitle">Contact Us <span>♡</span></h2>
+          <p class="section-subtitle">Questions about a figure or your order? Send us a message.</p>
+          <address>
+            ✉ <a class="footer-mail" href="mailto:almaefigurestudio@example.com">almaefigurestudio@example.com</a><br>
+            ♡ We reply within 1–2 days (demo)
+          </address>
+        </div>
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="form-row"><label for="contactName">Your name</label><input id="contactName" type="text" autocomplete="name" placeholder="Juan Dela Cruz"></div>
+          <div class="form-row"><label for="contactEmail">Email address</label><input id="contactEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>
+          <div class="form-row"><label for="contactMessage">Message</label><textarea id="contactMessage" rows="4" placeholder="How can we help?"></textarea></div>
+          <p class="form-error" id="contactError" role="alert"></p>
+          <button class="primary-button" type="submit">Send Message ♡</button>
+          <p class="small-note">Demo only. Your message stays in this browser and is not emailed.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer">
+    <div class="footer-brand"><span>🎀</span><h2>Almae Figure Studio</h2><p>Anime Figures • Collectibles • More!</p></div>
+    <div><h3>Quick Links</h3><a href="#home">Home</a><a href="#shop">Shop</a><a href="#about">About</a><a href="#scope">Scope &amp; Limitations</a></div>
+    <div><h3>Customer Care</h3><a href="#help">FAQs</a><a href="#shipping">Shipping Information</a><a href="#contact-us">Contact Us</a></div>
+    <div><h3>Stay in the loop ♡</h3><p>Thanks for visiting our figure studio!</p><a class="footer-mail" href="mailto:almaefigurestudio@example.com">Email our shop ↗</a><button class="footer-reset" id="resetDemo" type="button">Reset demo data</button></div>
+    <p class="copyright">© 2026 Almae Figure Studio. Student project demo. Built with HTML, CSS and JavaScript.</p>
+  </footer>
+
+  <div class="modal hidden" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+    <div class="modal-box">
+      <button type="button" class="modal-close" id="closeCheckout" aria-label="Close checkout">✕</button>
+
+      <div id="checkoutStep">
+        <h2 id="checkoutTitle">Checkout <span>♡</span></h2>
+        <div class="order-summary" id="orderSummary"></div>
+
+        <div class="form-row"><label for="buyerName">Full name</label><input id="buyerName" type="text" autocomplete="name" placeholder="Juan Dela Cruz"></div>
+        <div class="form-row"><label for="buyerAddress">Delivery address</label><textarea id="buyerAddress" rows="2" autocomplete="street-address" placeholder="House no., street, barangay, city"></textarea></div>
+
+        <fieldset class="pay-methods">
+          <legend>Payment method</legend>
+          <label class="pay-option selected"><input type="radio" name="payMethod" value="GCash" checked><span class="pay-icon">📱</span><span><b>GCash</b><small>Pay with your e-wallet</small></span></label>
+          <label class="pay-option"><input type="radio" name="payMethod" value="Maya"><span class="pay-icon">💚</span><span><b>Maya</b><small>Pay with your e-wallet</small></span></label>
+          <label class="pay-option"><input type="radio" name="payMethod" value="Card"><span class="pay-icon">💳</span><span><b>Credit / Debit Card</b><small>Visa or Mastercard</small></span></label>
+          <label class="pay-option"><input type="radio" name="payMethod" value="COD"><span class="pay-icon">💵</span><span><b>Cash on Delivery</b><small>Pay when it arrives</small></span></label>
+        </fieldset>
+
+        <div class="pay-fields" data-for="GCash Maya">
+          <div class="form-row"><label for="walletNumber">E-wallet mobile number</label><input id="walletNumber" type="tel" inputmode="numeric" placeholder="09XX XXX XXXX"></div>
+        </div>
+        <div class="pay-fields hidden" data-for="Card">
+          <div class="form-row"><label for="cardName">Name on card</label><input id="cardName" type="text" autocomplete="off" placeholder="Juan Dela Cruz"></div>
+          <div class="form-row"><label for="cardNumber">Card number</label><input id="cardNumber" type="text" inputmode="numeric" autocomplete="off" placeholder="0000 0000 0000 0000"></div>
+        </div>
+        <div class="pay-fields hidden" data-for="COD">
+          <p class="pay-note">Prepare the exact amount for the courier. ♡</p>
+        </div>
+
+        <p class="form-error" id="checkoutError" role="alert"></p>
+        <div class="modal-actions">
+          <button class="text-button" id="cancelCheckout" type="button">Cancel</button>
+          <button class="primary-button" id="confirmPayment" type="button">Place Order ♡</button>
+        </div>
+        <p class="small-note">Demo only. No real payment is made. Please do not enter real card or wallet details.</p>
+      </div>
+
+      <div id="checkoutDone" class="hidden checkout-done">
+        <div class="done-icon">🎀</div>
+        <h2>Order placed! <span>♡</span></h2>
+        <p id="doneMessage"></p>
+        <button class="primary-button" id="doneButton" type="button">Continue Shopping ♡</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="ordersModal" role="dialog" aria-modal="true" aria-labelledby="ordersTitle">
+    <div class="modal-box">
+      <button class="modal-close" id="closeOrders" type="button" aria-label="Close my orders">✕</button>
+      <h2 id="ordersTitle">My Orders <span>♡</span></h2>
+      <div class="orders-list" id="ordersList"></div>
+      <p class="small-note">Demo only. Your order history is saved in this browser.</p>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="modal-box auth-split">
+      <div class="auth-side">
+        <div class="auth-side-bow">🎀</div>
+        <h3>Almae Figure Studio</h3>
+        <p>Cute anime figures, delivered to your shelf.</p>
+        <ul>
+          <li>♡ Faster checkout</li>
+          <li>✧ Keep track of your orders</li>
+          <li>🎀 Save your favorite finds</li>
+        </ul>
+      </div>
+
+      <button class="modal-close" id="closeAuth" type="button" aria-label="Close">✕</button>
+      <section class="auth-main">
+        <h2 id="authTitle">Log In</h2>
+        <p class="auth-intro" id="authIntro"></p>
+
+        <form id="authForm" novalidate>
+          <div class="form-row" data-show="signup">
+            <label for="authName">Full name</label>
+            <input id="authName" type="text" autocomplete="name" placeholder="Juan Dela Cruz">
+          </div>
+          <div class="form-row">
+            <label for="authEmail">Email address</label>
+            <input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com">
+          </div>
+          <div class="form-row" data-show="login signup forgot">
+            <label for="authPassword" id="authPasswordLabel">Password</label>
+            <div class="password-wrap">
+              <input id="authPassword" type="password" autocomplete="current-password" placeholder="Password">
+              <button type="button" class="eye-button" data-eye="authPassword" aria-label="Show password">Show</button>
+            </div>
+            <div class="strength" data-show="signup forgot"><div class="strength-track"><span id="strengthBar"></span></div><small id="strengthText">Use 8+ characters with letters and numbers.</small></div>
+          </div>
+          <div class="form-row" data-show="signup forgot">
+            <label for="authConfirm">Confirm password</label>
+            <div class="password-wrap">
+              <input id="authConfirm" type="password" autocomplete="new-password" placeholder="Re-enter password">
+              <button type="button" class="eye-button" data-eye="authConfirm" aria-label="Show password">Show</button>
+            </div>
+          </div>
+          <div class="auth-row" data-show="login">
+            <label class="check"><input type="checkbox" id="rememberMe" checked> Remember me</label>
+            <button type="button" class="link-button" data-mode="forgot">Forgot password?</button>
+          </div>
+          <label class="check terms" data-show="signup"><input type="checkbox" id="agreeTerms"> <span>I agree to the <span class="fake-link">Terms of Service</span> and <span class="fake-link">Privacy Policy</span></span></label>
+          <p class="form-error" id="authError" role="alert"></p>
+          <button class="primary-button auth-submit" id="authSubmit" type="submit">Log In</button>
+        </form>
+
+        <div class="auth-or" data-show="login signup"><span>OR</span></div>
+        <div class="social-row" data-show="login signup">
+          <button type="button" class="social-btn" data-social="Google"><span class="social-logo g-logo">G</span> Google</button>
+          <button type="button" class="social-btn" data-social="Facebook"><span class="social-logo fb-logo">f</span> Facebook</button>
+        </div>
+
+        <p class="auth-switch" id="authSwitch"></p>
+        <p class="small-note">Demo only. Accounts stay in this browser. Please don't use a real password.</p>
+      </section>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
